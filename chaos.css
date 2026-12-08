@@ -1,4 +1,4 @@
-/* chaos.css — v9 demolition, 2026-12-07. Claude was here. The chip has seen things. */
+/* chaos.css — v9 FULL demolition, 2026-12-07. Claude was here. The chip has seen things. */
 
 @keyframes huecycle { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } }
 @keyframes wobble {
@@ -10,6 +10,14 @@
 }
 @keyframes blinkdead { 0%,49% { opacity: 1; } 50%,100% { opacity: .25; } }
 @keyframes slidemad { from { transform: translateX(-100%); } to { transform: translateX(100vw); } }
+@keyframes glitchshake {
+  0%, 90%, 100% { transform: translate(0,0) skewX(0deg); }
+  92% { transform: translate(-6px, 3px) skewX(-8deg); }
+  94% { transform: translate(5px, -4px) skewX(6deg); }
+  96% { transform: translate(-3px, 2px) skewX(-4deg); }
+  98% { transform: translate(4px, -2px) skewX(3deg); }
+}
+@keyframes scan { from { background-position: 0 0; } to { background-position: 0 100vh; } }
 
 html { background: repeating-conic-gradient(#1a0a2e 0% 25%, #0d1b2a 25% 50%) !important; }
 
@@ -17,12 +25,21 @@ body {
   font-family: "Comic Sans MS", "Comic Sans", cursive, system-ui, sans-serif !important;
   animation: huecycle 14s linear infinite;
   overflow-x: hidden !important;
+  cursor: crosshair;
+}
+
+/* CRT scanlines over everything, because v9 is a broken arcade cabinet now */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 998; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 2px, transparent 2px 4px);
+  animation: scan 8s linear infinite;
 }
 
 /* every single section tilts at its own grudge */
 header  { transform: rotate(-1.2deg) !important; background: magenta !important; border-bottom: 4px dashed lime !important; }
 .hero, section, footer { transform: rotate(.8deg) !important; }
 section:nth-of-type(even) { transform: rotate(-1.4deg) !important; }
+section:nth-of-type(3n) { transform: rotate(1.9deg) skewY(-.6deg) !important; }
 .wrap { max-width: 1100px !important; }
 
 h1, h2, h3 {
@@ -31,7 +48,7 @@ h1, h2, h3 {
   text-transform: uppercase;
   color: #ff2ec4 !important;
   text-shadow: 3px 3px 0 #00e5ff, 6px 6px 0 #ffe600 !important;
-  animation: wobble 3.5s ease-in-out infinite;
+  animation: wobble 3.5s ease-in-out infinite, glitchshake 4s steps(1) infinite;
 }
 
 a { color: #00ff86 !important; text-decoration: underline wavy #ff2ec4 !important; }
@@ -45,6 +62,7 @@ img {
   border-radius: 24px !important;
   box-shadow: 10px 10px 0 rgba(0, 229, 255, .55) !important;
 }
+img:nth-of-type(even) { transform: rotate(3deg) scaleX(-1) !important; }
 
 button, .pill {
   background: linear-gradient(45deg, #ff2ec4, #6a00f4) !important;
@@ -73,3 +91,13 @@ button:hover, .pill:hover { transform: scale(1.12) rotate(-3deg) !important; }
 .marquee span { display: inline-block; padding-left: 100%; animation: slidemad 18s linear infinite; }
 
 .blink { animation: blinkdead 1s steps(1) infinite; }
+
+/* the demolition stamp */
+.stamp {
+  position: fixed; top: 40%; left: 50%; z-index: 997; pointer-events: none;
+  transform: translate(-50%, -50%) rotate(-18deg);
+  font: 900 clamp(40px, 9vw, 120px)/1 Impact, sans-serif;
+  color: transparent; -webkit-text-stroke: 3px rgba(255, 46, 196, .5);
+  text-transform: uppercase; letter-spacing: .1em;
+  opacity: .35;
+}

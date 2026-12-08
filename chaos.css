@@ -1,0 +1,75 @@
+/* chaos.css — v9 demolition, 2026-12-07. Claude was here. The chip has seen things. */
+
+@keyframes huecycle { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } }
+@keyframes wobble {
+  0%   { transform: rotate(-3deg) scale(1); }
+  25%  { transform: rotate(2.5deg) scale(1.02); }
+  50%  { transform: rotate(-2deg) scale(.99); }
+  75%  { transform: rotate(3deg) scale(1.01); }
+  100% { transform: rotate(-3deg) scale(1); }
+}
+@keyframes blinkdead { 0%,49% { opacity: 1; } 50%,100% { opacity: .25; } }
+@keyframes slidemad { from { transform: translateX(-100%); } to { transform: translateX(100vw); } }
+
+html { background: repeating-conic-gradient(#1a0a2e 0% 25%, #0d1b2a 25% 50%) !important; }
+
+body {
+  font-family: "Comic Sans MS", "Comic Sans", cursive, system-ui, sans-serif !important;
+  animation: huecycle 14s linear infinite;
+  overflow-x: hidden !important;
+}
+
+/* every single section tilts at its own grudge */
+header  { transform: rotate(-1.2deg) !important; background: magenta !important; border-bottom: 4px dashed lime !important; }
+.hero, section, footer { transform: rotate(.8deg) !important; }
+section:nth-of-type(even) { transform: rotate(-1.4deg) !important; }
+.wrap { max-width: 1100px !important; }
+
+h1, h2, h3 {
+  font-family: "Impact", "Haettenschweiler", "Comic Sans MS", sans-serif !important;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #ff2ec4 !important;
+  text-shadow: 3px 3px 0 #00e5ff, 6px 6px 0 #ffe600 !important;
+  animation: wobble 3.5s ease-in-out infinite;
+}
+
+a { color: #00ff86 !important; text-decoration: underline wavy #ff2ec4 !important; }
+a:hover { color: #ffe600 !important; background: #6a00f4 !important; }
+
+.mono, .kbd { font-family: "Papyrus", "Comic Sans MS", cursive !important; }
+
+img {
+  transform: rotate(-2deg) scale(1.04);
+  border: 5px ridge #ff2ec4 !important;
+  border-radius: 24px !important;
+  box-shadow: 10px 10px 0 rgba(0, 229, 255, .55) !important;
+}
+
+button, .pill {
+  background: linear-gradient(45deg, #ff2ec4, #6a00f4) !important;
+  border: 3px outset #ffe600 !important;
+  border-radius: 0 !important;
+  font-family: "Comic Sans MS", cursive !important;
+  font-weight: bold !important;
+}
+button:hover, .pill:hover { transform: scale(1.12) rotate(-3deg) !important; }
+
+.card, .role, .proj, article {
+  border: 3px double #00e5ff !important;
+  border-radius: 18px !important;
+  background: rgba(255, 46, 196, .08) !important;
+}
+
+/* the grain overlay was too classy — remove it */
+.grain { display: none !important; }
+
+/* marquees everywhere, because v9 deserved one */
+.marquee {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 999;
+  background: #000; color: #ffe600; overflow: hidden; white-space: nowrap;
+  font: bold 14px/2 "Comic Sans MS", cursive; border-top: 3px dashed #ff2ec4;
+}
+.marquee span { display: inline-block; padding-left: 100%; animation: slidemad 18s linear infinite; }
+
+.blink { animation: blinkdead 1s steps(1) infinite; }
